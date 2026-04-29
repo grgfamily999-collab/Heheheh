@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Access</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ffcc;
+            font-family: monospace;
+            padding: 20px;
+        }
+        #terminal {
+            max-width: 600px;
+            margin: auto;
+        }
+        input, button {
+            padding: 8px;
+            margin-top: 10px;
+            background: black;
+            color: #00ffcc;
+            border: 1px solid #00ffcc;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="terminal">
+    <p id="text"></p>
+
+    <div id="step1" class="hidden">
+        <p>> Hint 1: What do I always call you? 💖</p>
+        <input type="text" id="ans1">
+        <br>
+        <button onclick="check1()">Enter</button>
+    </div>
+
+    <div id="step2" class="hidden">
+        <p>> Hint 2: My birth date? (DDMM)</p>
+        <input type="text" id="ans2">
+        <br>
+        <button onclick="check2()">Enter</button>
+    </div>
+
+    <div id="step3" class="hidden">
+        <p>> Decrypt this:</p>
+        <p>> 01001001 00100000 01101100 01101111 01110110 01100101 00100000 01111001 01101111 01110101</p>
+        <input type="text" id="ans3">
+        <br>
+        <button onclick="check3()">Enter</button>
+    </div>
+
+    <div id="final" class="hidden">
+        <p id="finalText"></p>
+    </div>
+</div>
+
+<script>
+let intro = [
+"> Initializing system...",
+"> Scanning target...",
+"> Target identified ❤️",
+"> Accessing heart database...",
+"> Password required..."
+];
+
+let i = 0;
+let j = 0;
+let currentLine = "";
+let speed = 40;
+
+function typeEffect() {
+    if (i < intro.length) {
+        if (j < intro[i].length) {
+            currentLine += intro[i][j];
+            document.getElementById("text").innerHTML = currentLine;
+            j++;
+            setTimeout(typeEffect, speed);
+        } else {
+            currentLine += "<br>";
+            i++;
+            j = 0;
+            setTimeout(typeEffect, 500);
+        }
+    } else {
+        document.getElementById("step1").classList.remove("hidden");
+    }
+}
+
+typeEffect();
+
+function check1() {
+    let a = document.getElementById("ans1").value.toLowerCase();
+    if (a === "babey" || a === "chudel" || a === "fuchi") {
+        document.getElementById("step1").classList.add("hidden");
+        typeLine("> Access Granted...", () => {
+            document.getElementById("step2").classList.remove("hidden");
+        });
+    } else {
+        alert("Access Denied ❌");
+    }
+}
+
+function check2() {
+    let a = document.getElementById("ans2").value;
+    if (a === "0308") { // CHANGE THIS
+        document.getElementById("step2").classList.add("hidden");
+        typeLine("> Verifying...", () => {
+            document.getElementById("step3").classList.remove("hidden");
+        });
+    } else {
+        alert("Wrong Date ❌");
+    }
+}
+
+function check3() {
+    let a = document.getElementById("ans3").value.toLowerCase();
+    if (a.includes("i love you")) {
+        document.getElementById("step3").classList.add("hidden");
+        typeFinal();
+    } else {
+        alert("Decryption Failed ❌");
+    }
+}
+
+function typeLine(text, callback) {
+    let k = 0;
+    let line = "";
+    function typing() {
+        if (k < text.length) {
+            line += text[k];
+            document.getElementById("text").innerHTML += "<br>" + line;
+            k++;
+            setTimeout(typing, 30);
+        } else {
+            callback();
+        }
+    }
+    typing();
+}
+
+function typeFinal() {
+    let msg = "> SYSTEM UNLOCKED ❤️<br>> You hacked my heart...<br>> I love you so muchh sangkshya jii🤍😋";
+    let k = 0;
+    let output = "";
+    document.getElementById("final").classList.remove("hidden");
+
+    function typing() {
+        if (k < msg.length) {
+            output += msg[k];
+            document.getElementById("finalText").innerHTML = output;
+            k++;
+            setTimeout(typing, 30);
+        }
+    }
+    typing();
+}
+</script>
+
+</body>
+</html>
